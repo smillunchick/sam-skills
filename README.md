@@ -4,9 +4,15 @@ Public-facing agent skills by Sam.
 
 ## Skills
 
-- [`world-class-web-design-2026`](skills/world-class-web-design-2026/) — A rigorous 2026 web design, audit, and implementation workflow covering platform architecture, SEO/GEO, IA, UX/UI, accessibility, performance, security/privacy, compatibility, observability, motion, design systems, AI UX, and production validation.
-- [`design-brief-interviewer`](skills/design-brief-interviewer/) — An interview workflow for translating fuzzy visual intent from non-designers into an agent-ready design prompt pack.
-- [`website-design-decisions`](skills/website-design-decisions/) — A plain-language website design interviewer that helps non-designers choose page sections, components, layout options, and style decisions before UI execution.
+### Web
+
+- [`world-class-web-design-2026`](skills/WEB/world-class-web-design-2026/) — A rigorous 2026 web design, audit, and implementation workflow covering platform architecture, SEO/GEO, IA, UX/UI, accessibility, performance, security/privacy, compatibility, observability, motion, design systems, AI UX, and production validation.
+- [`design-brief-interviewer`](skills/WEB/design-brief-interviewer/) — An interview workflow for translating fuzzy visual intent from non-designers into an agent-ready design prompt pack.
+- [`website-design-decisions`](skills/WEB/website-design-decisions/) — A plain-language website design interviewer that helps non-designers choose page sections, components, layout options, and style decisions before UI execution.
+
+### Coding
+
+- [`agent-readiness`](skills/CODING/agent-readiness/) — A repository audit and improvement workflow for making coding-agent setup, documentation, tests, builds, checks, security controls, and CI reliable and easy to use.
 
 ## Best use
 
@@ -26,15 +32,22 @@ Use when the user needs to shape a website but does not yet know which sections,
 
 Do not use it to generate final UI or code. Use it upstream of `design-brief-interviewer` when the page structure is unclear, or upstream of `world-class-web-design-2026` when the user has chosen a page direction and is ready for production-grade design/audit/implementation.
 
+### `agent-readiness`
+
+Use when you need to assess or improve a code repository for coding agents. It maps the repository, audits eight readiness areas, plans work by risk and value, makes changes in small checked batches, and reports proof plus remaining gaps.
+
+It focuses on clear setup and docs, reliable tests and checks, repeatable builds, useful error output, security, and matching local and CI workflows. It does not claim readiness without evidence.
+
 ## Install
 
 Copy one or more skill folders into your agent skills directory:
 
 ```bash
 mkdir -p ~/.agents/skills
-cp -R skills/world-class-web-design-2026 ~/.agents/skills/
-cp -R skills/design-brief-interviewer ~/.agents/skills/
-cp -R skills/website-design-decisions ~/.agents/skills/
+cp -R skills/WEB/world-class-web-design-2026 ~/.agents/skills/
+cp -R skills/WEB/design-brief-interviewer ~/.agents/skills/
+cp -R skills/WEB/website-design-decisions ~/.agents/skills/
+cp -R skills/CODING/agent-readiness ~/.agents/skills/
 ```
 
 Then restart or reload your agent runtime so it discovers the skill.
@@ -43,14 +56,18 @@ Then restart or reload your agent runtime so it discovers the skill.
 
 ```text
 skills/
-  world-class-web-design-2026/
-    SKILL.md
-    references/
-  design-brief-interviewer/
-    SKILL.md
-    references/
-  website-design-decisions/
-    SKILL.md
-    SECTION-TAXONOMY.md
-    STYLE-DECISIONS.md
+  WEB/
+    world-class-web-design-2026/
+      SKILL.md
+      references/
+    design-brief-interviewer/
+      SKILL.md
+      references/
+    website-design-decisions/
+      SKILL.md
+      SECTION-TAXONOMY.md
+      STYLE-DECISIONS.md
+  CODING/
+    agent-readiness/
+      SKILL.md
 ```
