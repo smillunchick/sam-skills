@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sam-skills.local/schemas/readiness-state.schema.json",
+  "title": "Private agent readiness state pointer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "latestReportId", "latestReportPath", "updatedAt"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "latestReportId": { "type": "string", "pattern": "^report-[a-f0-9]{32}$" },
+    "latestReportPath": { "type": "string", "pattern": "^reports/v1/report-[a-f0-9]{32}\\.json$" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}
