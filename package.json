@@ -1,0 +1,19 @@
+{
+  "name": "sam-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test skills/CODING/agent-readiness/test/*.test.mjs",
+    "check": "tsc --noEmit && npm run readiness:catalog && node skills/CODING/agent-readiness/scripts/readiness-package-check.mjs",
+    "readiness:catalog": "node skills/CODING/agent-readiness/scripts/readiness-catalog-check.mjs",
+    "readiness:probe": "node skills/CODING/agent-readiness/scripts/readiness-probe.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "typescript": "5.8.3"
+  }
+}

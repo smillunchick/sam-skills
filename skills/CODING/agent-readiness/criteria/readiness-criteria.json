@@ -1,0 +1,136 @@
+{
+  "$schema": "../schemas/readiness-criteria.schema.json",
+  "schemaVersion": 1,
+  "catalogId": "agent-readiness-v1",
+  "pillars": [
+    "testing",
+    "documentation",
+    "code-quality",
+    "build-systems",
+    "development-environment",
+    "observability",
+    "security",
+    "standards"
+  ],
+  "criteria": [
+    {
+      "id": "testing.command-runnability",
+      "pillar": "testing",
+      "appliesTo": ["library", "cli", "service", "monorepo", "python", "mixed"],
+      "evidence": "approved-probe",
+      "safeProbe": { "declaredEffects": [], "network": "prohibited", "maxTimeoutMs": 30000, "maxOutputBytes": 65536 },
+      "invalidationKeys": ["manifest", "test-command", "test-files"],
+      "dependencies": [],
+      "remediationClass": "approved-probe",
+      "scoreCap": { "statuses": ["unknown"], "maxScore": 2, "reason": "An unapproved test command cannot prove runnability." }
+    },
+    {
+      "id": "testing.meaningful-tests",
+      "pillar": "testing",
+      "appliesTo": ["library", "cli", "service", "monorepo", "python", "mixed"],
+      "evidence": "static-test-inventory",
+      "invalidationKeys": ["test-files", "source-files", "manifest"],
+      "dependencies": ["testing.command-runnability"],
+      "remediationClass": "meaningful-tests",
+      "scoreCap": { "statuses": ["failed"], "maxScore": 1, "reason": "Zero tests cannot prove meaningful test coverage." }
+    },
+    {
+      "id": "documentation.readme",
+      "pillar": "documentation",
+      "appliesTo": ["library", "cli", "service", "monorepo", "python", "mixed"],
+      "evidence": "static-file",
+      "invalidationKeys": ["documentation"],
+      "dependencies": [],
+      "remediationClass": "documentation"
+    },
+    {
+      "id": "code-quality.enforced-checks",
+      "pillar": "code-quality",
+      "appliesTo": ["library", "cli", "service", "monorepo", "python", "mixed"],
+      "evidence": "approved-probe",
+      "safeProbe": { "declaredEffects": [], "network": "prohibited", "maxTimeoutMs": 30000, "maxOutputBytes": 65536 },
+      "invalidationKeys": ["manifest", "quality-config", "source-files"],
+      "dependencies": [],
+      "remediationClass": "canonical-check",
+      "scoreCap": { "statuses": ["unknown"], "maxScore": 2, "reason": "A discovered quality tool is not proof until an approved check succeeds." }
+    },
+    {
+      "id": "build.canonical-command",
+      "pillar": "build-systems",
+      "appliesTo": ["library", "cli", "service", "monorepo", "python", "mixed"],
+      "evidence": "approved-probe",
+      "safeProbe": { "declaredEffects": [], "network": "prohibited", "maxTimeoutMs": 30000, "maxOutputBytes": 65536 },
+      "invalidationKeys": ["manifest", "build-config"],
+      "dependencies": [],
+      "remediationClass": "canonical-command",
+      "scoreCap": { "statuses": ["unknown"], "maxScore": 2, "reason": "A declared build command is not proof until an approved run succeeds." }
+    },
+    {
+      "id": "environment.runtime-pin",
+      "pillar": "development-environment",
+      "appliesTo": ["library", "cli", "service", "monorepo", "python", "mixed"],
+      "evidence": "static-config",
+      "invalidationKeys": ["runtime-config", "manifest"],
+      "dependencies": [],
+      "remediationClass": "runtime-pin"
+    },
+    {
+      "id": "observability.production-signals",
+      "pillar": "observability",
+      "appliesTo": ["service"],
+      "evidence": "semantic-review",
+      "invalidationKeys": ["service-config", "source-files", "deployment"],
+      "dependencies": [],
+      "remediationClass": "review-boundary"
+    },
+    {
+      "id": "security.dast",
+      "pillar": "security",
+      "appliesTo": ["service"],
+      "evidence": "approved-probe",
+      "safeProbe": { "declaredEffects": [], "network": "prohibited", "maxTimeoutMs": 30000, "maxOutputBytes": 65536 },
+      "invalidationKeys": ["deployment", "security-config"],
+      "dependencies": [],
+      "remediationClass": "security-test"
+    },
+    {
+      "id": "build.rollout-control",
+      "pillar": "build-systems",
+      "appliesTo": ["service"],
+      "evidence": "semantic-review",
+      "invalidationKeys": ["deployment", "ci-config"],
+      "dependencies": [],
+      "remediationClass": "review-boundary"
+    },
+    {
+      "id": "security.service-health",
+      "pillar": "security",
+      "appliesTo": ["service"],
+      "evidence": "semantic-review",
+      "invalidationKeys": ["service-config", "deployment"],
+      "dependencies": [],
+      "remediationClass": "review-boundary"
+    },
+    {
+      "id": "security.remote-branch-protection",
+      "pillar": "security",
+      "appliesTo": ["library", "cli", "service", "monorepo", "python", "mixed"],
+      "evidence": "github-read-only",
+      "remote": true,
+      "invalidationKeys": ["remote", "branch-policy"],
+      "dependencies": [],
+      "remediationClass": "remote-review",
+      "scoreCap": { "statuses": ["unknown", "stale"], "maxScore": 2, "reason": "Required remote enforcement is unavailable or stale." }
+    },
+    {
+      "id": "standards.rule-inventory",
+      "pillar": "standards",
+      "appliesTo": ["library", "cli", "service", "monorepo", "python", "mixed"],
+      "evidence": "controlled-standard-inventory",
+      "invalidationKeys": ["standard-sources", "instructions", "quality-config", "source-files"],
+      "dependencies": [],
+      "remediationClass": "controlled-standard",
+      "scoreCap": { "statuses": ["unknown", "failed"], "maxScore": 2, "reason": "Uncovered or unreviewed convention rules cannot prove standards readiness." }
+    }
+  ]
+}

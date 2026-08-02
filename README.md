@@ -52,6 +52,20 @@ cp -R skills/CODING/agent-readiness ~/.agents/skills/
 
 Then restart or reload your agent runtime so it discovers the skill.
 
+## Validate the readiness harness
+
+The readiness skill includes a Node 22.18+ static scanner, JSON contracts, catalog parity check, strict TypeScript checking, and focused tests. From this repository:
+
+```bash
+npm ci --ignore-scripts
+npm test
+npm run check
+npm run readiness:catalog
+npm run readiness:probe -- --root /path/to/repository --manifest /absolute/path/to/approved-probe.json
+```
+
+`$agent-readiness report` does not run a repository test, build, linter, formatter, scanner, deployment command, or live remote check by default. It never uploads report or repository data. See [`skills/CODING/agent-readiness/SKILL.md`](skills/CODING/agent-readiness/SKILL.md) for report, fix, and recheck use.
+
 ## Structure
 
 ```text

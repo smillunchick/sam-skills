@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sam-skills.local/schemas/readiness-probe-manifest.schema.json",
+  "title": "Approved agent readiness probe manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "reportId", "repository", "operation", "expiresAt", "oneUse", "approval"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^probe-[a-f0-9]{32}$" },
+    "reportId": { "type": "string", "pattern": "^report-[a-f0-9]{32}$" },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root", "head", "worktreeFingerprint"],
+      "properties": {
+        "root": { "type": "string", "pattern": "^/" },
+        "head": { "type": ["string", "null"] },
+        "worktreeFingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["criterionId", "executable", "args", "cwd", "declaredEffects", "network", "timeoutMs", "maxOutputBytes"],
+      "properties": {
+        "criterionId": { "type": "string" },
+        "executable": { "type": "string", "pattern": "^/" },
+        "args": { "type": "array", "maxItems": 64, "items": { "type": "string", "maxLength": 4096 } },
+        "cwd": { "type": "string", "minLength": 1 },
+        "declaredEffects": { "type": "array", "maxItems": 0 },
+        "network": { "const": "prohibited" },
+        "timeoutMs": { "type": "integer", "minimum": 50, "maximum": 30000 },
+        "maxOutputBytes": { "type": "integer", "minimum": 128, "maximum": 65536 }
+      }
+    },
+    "expiresAt": { "type": "string", "format": "date-time" },
+    "oneUse": { "const": true },
+    "approval": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["id", "approvedAt", "manifestDigest"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "manifestDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

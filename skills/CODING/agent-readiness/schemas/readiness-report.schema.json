@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sam-skills.local/schemas/readiness-report.schema.json",
+  "title": "Agent readiness report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "mode", "generatedAt", "catalog", "support", "applications", "identity", "remote", "probes", "conventions", "criteria", "scores", "actionItems", "provisional"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^report-[a-f0-9]{32}$" },
+    "mode": { "enum": ["report", "recheck"] },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "catalog": { "type": "object", "additionalProperties": false, "required": ["id", "digest"], "properties": { "id": { "type": "string" }, "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } },
+    "support": { "type": "object", "additionalProperties": false, "required": ["status", "type", "reason"], "properties": { "status": { "enum": ["supported", "unsupported"] }, "type": { "type": ["string", "null"] }, "reason": { "type": "string", "maxLength": 500 } } },
+    "applications": { "type": "array", "maxItems": 128, "items": { "type": "object", "additionalProperties": false, "required": ["path", "kind", "languages", "generatedAreas", "deploymentUnits", "sharedControls"], "properties": { "path": { "type": "string", "pattern": "^(\.|[^/].*)$" }, "kind": { "enum": ["library", "cli", "service"] }, "languages": { "type": "array", "uniqueItems": true, "items": { "enum": ["javascript", "typescript", "python"] } }, "generatedAreas": { "type": "array", "maxItems": 128, "items": { "type": "string" } }, "deploymentUnits": { "type": "array", "maxItems": 128, "items": { "type": "string" } }, "sharedControls": { "type": "array", "maxItems": 128, "items": { "type": "string" } } } } },
+    "identity": { "type": "object", "additionalProperties": false, "required": ["repositoryRoot", "head", "git", "worktreeFingerprint"], "properties": { "repositoryRoot": { "type": "string" }, "head": { "type": ["string", "null"] }, "git": { "type": "object", "additionalProperties": false, "required": ["dirty", "entries"], "properties": { "dirty": { "type": "boolean" }, "entries": { "type": "array", "maxItems": 2000, "items": { "type": "string", "maxLength": 500 } } } }, "worktreeFingerprint": { "type": "object", "additionalProperties": false, "required": ["algorithm", "digest", "fileCount", "excludedPaths"], "properties": { "algorithm": { "const": "sha256" }, "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }, "fileCount": { "type": "integer", "minimum": 0 }, "excludedPaths": { "type": "array", "maxItems": 128, "items": { "type": "string" } } } } } },
+    "remote": { "type": "object", "additionalProperties": false, "required": ["status", "provider", "repository", "uploaded"], "properties": { "status": { "enum": ["not-configured", "not-supported", "approval-required", "unknown", "stale"] }, "provider": { "type": ["string", "null"] }, "repository": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" }, "uploaded": { "const": false } } },
+    "probes": { "type": "array", "maxItems": 64, "items": { "type": "object", "additionalProperties": false, "required": ["criterionId", "status", "approval"], "properties": { "criterionId": { "type": "string" }, "status": { "enum": ["passed", "failed", "unknown"] }, "approval": { "type": ["string", "null"] } } } },
+    "conventions": { "type": "object", "additionalProperties": false, "required": ["releaseDigest", "profiles", "ruleInventory"], "properties": { "releaseDigest": { "type": ["string", "null"] }, "profiles": { "type": "array", "maxItems": 64, "items": { "type": "object", "additionalProperties": false, "required": ["id", "digest"], "properties": { "id": { "type": "string" }, "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } } }, "ruleInventory": { "type": "array", "maxItems": 1000, "items": { "type": "object", "additionalProperties": false, "required": ["id", "status"], "properties": { "id": { "type": "string" }, "status": { "enum": ["observed-mechanical", "observed-review", "approved-deviation", "uncovered"] } } } } } },
+    "criteria": { "type": "array", "maxItems": 256, "items": { "type": "object", "additionalProperties": false, "required": ["id", "pillar", "status", "reason", "invalidationKeys"], "properties": { "id": { "type": "string" }, "pillar": { "type": "string" }, "status": { "enum": ["passed", "failed", "unknown", "skipped", "stale"] }, "reason": { "type": "string", "maxLength": 500 }, "invalidationKeys": { "type": "array", "items": { "type": "string" } } } } },
+    "scores": { "type": ["object", "null"] },
+    "actionItems": { "type": "array", "maxItems": 128, "items": { "type": "object", "additionalProperties": false, "required": ["criterionId", "priority", "remediationClass"], "properties": { "criterionId": { "type": "string" }, "priority": { "enum": ["high", "medium", "low"] }, "remediationClass": { "type": "string" } } } },
+    "provisional": { "type": "boolean" }
+  }
+}
